@@ -1,0 +1,20 @@
+// Platform-agnostic module: the rule model, the config, the command and the java.util.logging hook.
+// It must NEVER import Bukkit or Log4j types - only the EverNifeCore platform-agnostic API and the
+// JDK.
+//
+// Toolchain / dual-target (modern syntax -> Java 8 bytecode) is configured centrally in the root
+// build.gradle.
+
+dependencies {
+    // The shared EverNifeCore API, compiled against the RELOCATED view, so the names here are the
+    // ones the deployed core carries at runtime. Provided at runtime by the EverNifeCore plugin.
+    compileOnly 'br.com.finalcraft:evernifecore-common-relocated:3.0.1'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'br.com.finalcraft:evernifecore-common-tests:3.0.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
