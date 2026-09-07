@@ -8,6 +8,7 @@ import br.com.finalcraft.evernifecore.fancytext.FancyText;
 import br.com.finalcraft.evernifecore.locale.FCLocale;
 import br.com.finalcraft.evernifecore.locale.LocaleMessage;
 import br.com.finalcraft.evernifecore.locale.LocaleType;
+import br.com.finalcraft.evernifecore.util.FCCommandUtil;
 import br.com.finalcraft.evernifecore.util.FCMessageUtil;
 import br.com.finalcraft.evernifecore.util.FCTextUtil;
 import br.com.finalcraft.finalconsolefilter.FinalConsoleFilter;
@@ -62,14 +63,14 @@ public class CMDCoreCommand {
     private static LocaleMessage REGEX_RULE_ADDED;
 
     @FinalCMD.SubCMD(
-            subcmd = {"addregex"},
+            subcmd = {"addRegex"},
             permission = PermissionNodes.COMMAND_ADDREGEX,
             locales = {
                     @FCLocale(lang = LocaleType.EN_US, text = "§2§l ▶ §aAdd a Rule to exclude any message that MATCHES this regex!"),
                     @FCLocale(lang = LocaleType.PT_BR, text = "§2§l ▶ §aAdiciona uma regra para excluir qualquer mensagem que de MATCH nesse regex!")
             }
     )
-    public void addregex(CommandSender sender, MultiArgumentos argumentos, @Arg(name = "<Regex>") String regex) {
+    public void addRegex(CommandSender sender, MultiArgumentos argumentos, @Arg(name = "<Regex>") String regex) {
         regex = argumentos.joinStringArgs(1);
 
         Pattern pattern = Pattern.compile(regex);
@@ -145,16 +146,40 @@ public class CMDCoreCommand {
         int contador = 1;
         for (String contains : CFSettings.CONTAINS_LIST) {
             formatter.append(
-                    FancyText.of("\n§7  ♦  §eRule" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
-                            .setHoverText("\n§cClique here to remove the Regex: \n\n§e" + contains + "\n")
-                            .setRunCommandAction("/" + label + " remove " + contains)
+                    FancyText.of("\n§7  ♦  §eContainsRule-" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
+                            .setHoverText("\n§cClique here to remove the Contains: \n\n§e" + contains + "\n")
+                            .setRunCommandAction(FCCommandUtil.dynamicCommand(() -> {
+                                if (CFSettings.CONTAINS_LIST.contains(contains)){
+                                    CFSettings.CONTAINS_LIST.remove(contains);
+                                    CFSettings.save();
+                                    RULE_REMOVED
+                                            .addPlaceholder("%rule%", contains)
+                                            .send(sender);
+                                }else {
+                                    RULE_NOT_FOUND
+                                            .addPlaceholder("%rule%", contains)
+                                            .send(sender);
+                                }
+                            }))
             );
         }
         for (Pattern pattern : CFSettings.REGEX_LIST) {
             formatter.append(
-                    FancyText.of("\n§7  ♦  §eRule" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
+                    FancyText.of("\n§7  ♦  §eRegexRule" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
                             .setHoverText("\n§cClique here to remove the Regex: \n\n§e" + pattern.pattern() + "\n")
-                            .setRunCommandAction("/" + label + " remove " + pattern.pattern())
+                            .setRunCommandAction(FCCommandUtil.dynamicCommand(() -> {
+                                if (CFSettings.REGEX_LIST.contains(pattern)){
+                                    CFSettings.REGEX_LIST.remove(pattern);
+                                    CFSettings.save();
+                                    RULE_REMOVED
+                                            .addPlaceholder("%rule%", pattern.pattern())
+                                            .send(sender);
+                                }else {
+                                    RULE_NOT_FOUND
+                                            .addPlaceholder("%rule%", pattern.pattern())
+                                            .send(sender);
+                                }
+                            }))
             );
         }
 
