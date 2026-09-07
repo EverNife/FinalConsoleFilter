@@ -35,7 +35,11 @@ HidePatterns:
 The above example would hide 3 types of lines.
  - ***1:*** Hide Any line that contains the phrase **abra cadabra** *(ignoreCase)*
  - ***2:*** Hide Any line that contains the phrase **/tpa** *(ignoreCase)*
- - ***3:*** Hide Any line that contains the numbers **11**%ANYTHING_BETWEEN_THEM%**12** *(ignoreCase)*
+ - ***3:*** Hide Any line made of the numbers **11**%ANYTHING_BETWEEN_THEM%**12** *(case sensitive)*
+
+The two lists match differently: **ContainsList** looks for the text anywhere in the line and
+ignores case, while **RegexList** has to match the **whole line** and is case sensitive - which is
+why the example above is wrapped in `.*`.
 
 The RegexList is intended for more experienced users, if you are not one of them, use only the "ContainsList", its easy and simple!
 
@@ -49,4 +53,4 @@ You can also manage these rules using the commands bellow:
 /finalconsolefilter reload
 ```
 
-The permissions for the plugin can be found under [PermissionNodes](src/main/java/br/com/finalcraft/finalconsolefilter/PermissionNodes.java)
+The permissions for the plugin can be found under [PermissionNodes](common/src/main/java/br/com/finalcraft/finalconsolefilter/common/PermissionNodes.java)
