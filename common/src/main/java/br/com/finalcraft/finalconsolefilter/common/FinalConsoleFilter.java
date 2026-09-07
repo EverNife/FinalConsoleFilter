@@ -1,38 +1,61 @@
-package br.com.finalcraft.finalconsolefilter;
+package br.com.finalcraft.finalconsolefilter.common;
 
-import br.com.finalcraft.evernifecore.ecplugin.annotations.ECPlugin;
-import br.com.finalcraft.evernifecore.logger.ECLogger;
-import br.com.finalcraft.finalconsolefilter.commands.CommandRegisterer;
-import br.com.finalcraft.finalconsolefilter.config.ConfigManager;
-import br.com.finalcraft.finalconsolefilter.consolefilter.ConsoleFilter;
-import org.bukkit.plugin.java.JavaPlugin;
+import br.com.finalcraft.evernifecore.ecplugin.ECBootstrap;
+import br.com.finalcraft.evernifecore.ecplugin.ECPluginData;
+import br.com.finalcraft.evernifecore.ecplugin.IECPluginBootstrap;
+import br.com.finalcraft.finalconsolefilter.common.commands.CommandRegisterer;
+import br.com.finalcraft.finalconsolefilter.common.config.ConfigManager;
+import br.com.finalcraft.finalconsolefilter.common.consolefilter.ConsoleFilter;
 
-@ECPlugin(
-        bstatsID = "14682",
-        spigotID = "100839"
-)
-public class FinalConsoleFilter extends JavaPlugin{
+/**
+ * The platform-agnostic bootstrap: every enable phase both entry points would share lives HERE,
+ * once. Each platform main class implements this interface on top of its platform base class, which
+ * bridges the platform lifecycle into these hooks, and adds its platform-specific hooks through
+ * {@code onECPluginEnablePost()}.
+ *
+ * <p>{@link #get()} reads an {@link ECBootstrap} the core fills and empties along the lifecycle, so
+ * anything static can reach the running plugin's logger and data folder.</p>
+ */
+public interface FinalConsoleFilter extends IECPluginBootstrap {
 
-    public static FinalConsoleFilter instance;
+    ECBootstrap<FinalConsoleFilter> INSTANCE = ECBootstrap.of(FinalConsoleFilter.class);
 
-    private final ECLogger ecLogger = new ECLogger(this);
-
-    public static ECLogger getLog() {
-        return instance.ecLogger;
+    /**
+     * The plugin running on this server, whatever the platform, or {@code null} while there is none:
+     * before it is built and again once it has shut down.
+     */
+    static FinalConsoleFilter get() {
+        return INSTANCE.get();
     }
 
     @Override
-    public void onEnable() {
-        instance = this;
+    default void onECPluginEnable() {
+        ECPluginData pd = getPluginData();
 
+        //The rules have to be in memory before any hook is armed: loading them logs a line per rule,
+        //and those lines travel through whatever is already installed.
         getLog().info("§aLoading Configuration...");
-        ConfigManager.initialize(this);
+        ConfigManager.initialize(pd);
 
         getLog().info("§aRegistering Commands...");
-        CommandRegisterer.registerCommands(this);
+        CommandRegisterer.registerCommands(pd);
 
         getLog().info("§aApplying Filters...");
-        ConsoleFilter.initialize();
+        ConsoleFilter.install();
     }
 
+    /**
+     * Takes the log hooks back. They are global state of the logging framework, not listeners or
+     * commands, so the default {@code onECPluginShutdownPre()} does not reach them: without this a
+     * disabled plugin keeps filtering, and every re-enable arms one more hook.
+     */
+    @Override
+    default void onECPluginShutdown() {
+        ConsoleFilter.uninstall();
+    }
+
+    @Override
+    default void onECPluginReload() {
+        ConfigManager.reload();
+    }
 }

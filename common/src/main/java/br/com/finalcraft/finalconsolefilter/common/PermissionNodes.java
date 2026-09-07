@@ -1,4 +1,4 @@
-package br.com.finalcraft.finalconsolefilter;
+package br.com.finalcraft.finalconsolefilter.common;
 
 public class PermissionNodes {
 
