@@ -188,7 +188,7 @@ public class CFSettings {
      * volatile read. {@code contains} keeps the casing the admin typed, because that is what gets
      * written back to their file; {@code containsLowerCase} is the folded form the match uses.
      */
-    private static final class Rules {
+    private static class Rules {
 
         private static final Rules EMPTY = new Rules(Collections.emptyList(), Collections.emptyList());
 
