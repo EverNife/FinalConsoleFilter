@@ -4,13 +4,14 @@ import br.com.finalcraft.evernifecore.EverNifeCore;
 import br.com.finalcraft.evernifecore.api.common.commandsender.FCommandSender;
 import br.com.finalcraft.evernifecore.commands.finalcmd.annotations.Arg;
 import br.com.finalcraft.evernifecore.commands.finalcmd.annotations.FinalCMD;
+import br.com.finalcraft.evernifecore.dynamiccommand.DynamicCommand;
 import br.com.finalcraft.evernifecore.ecplugin.ECPluginManager;
 import br.com.finalcraft.evernifecore.fancytext.FancyFormatter;
 import br.com.finalcraft.evernifecore.fancytext.FancyText;
 import br.com.finalcraft.evernifecore.locale.FCLocale;
 import br.com.finalcraft.evernifecore.locale.LocaleMessage;
 import br.com.finalcraft.evernifecore.locale.LocaleType;
-import br.com.finalcraft.evernifecore.util.FCCommandUtil;
+import br.com.finalcraft.evernifecore.util.FCMessageUtil;
 import br.com.finalcraft.finalconsolefilter.common.FinalConsoleFilter;
 import br.com.finalcraft.finalconsolefilter.common.PermissionNodes;
 import br.com.finalcraft.finalconsolefilter.common.config.CFSettings;
@@ -109,15 +110,15 @@ public class CMDCoreCommand {
         for (String contains : CFSettings.getContainsList()) {
             formatter.append(
                     FancyText.of("\n§7  ♦  §eContainsRule-" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
-                            .setHover("\n§cClique here to remove the Contains: \n\n§e" + contains + "\n")
-                            .setClickCommand(FCCommandUtil.dynamicCommand(() -> removeAndAnswer(sender, contains)))
+                            .setHover("\n§cClick here to remove the Contains: \n\n§e" + contains + "\n")
+                            .setClickCommand(removeOnClick(contains))
             );
         }
         for (Pattern pattern : CFSettings.getRegexList()) {
             formatter.append(
-                    FancyText.of("\n§7  ♦  §eRegexRule" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
-                            .setHover("\n§cClique here to remove the Regex: \n\n§e" + pattern.pattern() + "\n")
-                            .setClickCommand(FCCommandUtil.dynamicCommand(() -> removeAndAnswer(sender, pattern.pattern())))
+                    FancyText.of("\n§7  ♦  §eRegexRule-" + (contador++) + " §c§d( ✖ ClickToRemove ✖ )")
+                            .setHover("\n§cClick here to remove the Regex: \n\n§e" + pattern.pattern() + "\n")
+                            .setClickCommand(removeOnClick(pattern.pattern()))
             );
         }
 
@@ -125,10 +126,26 @@ public class CMDCoreCommand {
         formatter.send(sender);
     }
 
-    private void removeAndAnswer(FCommandSender sender, String rule) {
-        LocaleMessage answer = CFSettings.removeRule(rule) ? RULE_REMOVED : RULE_NOT_FOUND;
-        answer.addPlaceholder("rule", rule)
-                .send(sender);
+    /**
+     * The link behind one {@code list} entry. It is a shortcut to {@code remove}, not a way around it:
+     * whoever clicks needs the remove permission, and the answer goes to them. Clickable more than once
+     * until the core expires the link.
+     */
+    private static String removeOnClick(String rule) {
+        return DynamicCommand.builder()
+                .setAction(context -> {
+                    FCommandSender clicker = context.getSender();
+                    if (!FCMessageUtil.hasThePermission(clicker, PermissionNodes.COMMAND_REMOVE)) {
+                        return;
+                    }
+                    LocaleMessage answer = CFSettings.removeRule(rule) ? RULE_REMOVED : RULE_NOT_FOUND;
+                    answer.addPlaceholder("rule", rule)
+                            .send(clicker);
+                })
+                .setCooldown(1200)
+                .setRunOnlyOnce(false)
+                .createDynamicCommand()
+                .scheduleAndReturnCommandString();
     }
 
     @FinalCMD.SubCMD(
