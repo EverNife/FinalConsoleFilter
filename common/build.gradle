@@ -5,6 +5,19 @@
 // Toolchain / dual-target (modern syntax -> Java 8 bytecode) is configured centrally in the root
 // build.gradle.
 
+plugins {
+    id 'maven-publish'
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:-missing', '-quiet')
+}
+
 dependencies {
     // The shared EverNifeCore API, compiled against the RELOCATED view, so the names here are the
     // ones the deployed core carries at runtime. Provided at runtime by the EverNifeCore plugin.
@@ -17,4 +30,15 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+// The rule set a third party adds to or reads (CFSettings) and the hook facade live in this module,
+// so this is the artifact to compile against (compileOnly: the server provides the plugin).
+publishing {
+    publications {
+        common(MavenPublication) {
+            artifactId = 'finalconsolefilter-common'
+            from components.java
+        }
+    }
 }
