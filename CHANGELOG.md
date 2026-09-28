@@ -23,7 +23,8 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   wrong running this command - it has been reported to the server log.` (for instance for an invalid
   regex in `addRegex`) instead of the server's internal-error message.
 - **The core adds a `FinalConsoleFilter successfully enabled!` console line** at the end of every
-  enable, and seeds a `DebugMode.enabled: false` block in `config.yml`.
+  enable, seeds a `DebugMode.enabled: false` block in `config.yml`, and unregisters `/consolefilter`
+  when the plugin is disabled at runtime.
 - **Clicking a `list` entry runs a link that expires after 30 minutes**, still gated by
   `finalconsolefilter.command.remove`.
 - **The filters are removed when the plugin disables**, and the `java.util.logging` hook gives back
