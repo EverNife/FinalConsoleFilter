@@ -18,8 +18,10 @@ import br.com.finalcraft.finalconsolefilter.common.config.CFSettings;
 
 import java.util.regex.Pattern;
 
+//A rule is free text - a console line may well start with "-" or hold a "--" - so no word is a flag
 @FinalCMD(
-        aliases = {"finalconsolefilter", "consolefilter"}
+        aliases = {"finalconsolefilter", "consolefilter"},
+        flags = false
 )
 public class CMDCoreCommand {
 

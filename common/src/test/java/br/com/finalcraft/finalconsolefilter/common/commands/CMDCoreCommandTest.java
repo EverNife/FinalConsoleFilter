@@ -63,6 +63,16 @@ class CMDCoreCommandTest {
     }
 
     @Test
+    void aRuleIsStoredVerbatimEvenWhenItLooksLikeAFlag() {
+        TestCommandSender admin = new TestCommandSender("admin").grant(PermissionNodes.COMMAND_ADD);
+
+        harness.dispatch(command, admin, "add -foo bar");
+        harness.dispatch(command, admin, "add -- -baz");
+
+        assertEquals(Arrays.asList("-foo bar", "-- -baz"), CFSettings.getContainsList());
+    }
+
+    @Test
     void theListClickRemovesOnlyForWhoeverHoldsTheRemovePermission() {
         CFSettings.addContains("abra cadabra");
         TestCommandSender lister = new TestCommandSender("lister").grant(PermissionNodes.COMMAND_LIST);
