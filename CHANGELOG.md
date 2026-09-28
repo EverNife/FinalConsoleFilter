@@ -16,8 +16,9 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   casing, the rule arguments are a variadic tail, and the messages use `${rule}`. See
   CONTRACT-CHANGES.md.
 - **Delete `plugins/FinalConsoleFilter/localization/lang_XX.yml`** and let the plugin seed it again:
-  the lang keys are the same, so an installed file keeps the 1.0.7 text, whose `%rule%` is no longer
-  replaced.
+  the five rule messages keep their keys, so an installed file keeps the 1.0.7 text, whose `%rule%`
+  is no longer replaced; the `add` and `addRegex` descriptions moved to new keys, leaving the old
+  entries unread.
 - **An unknown subcommand and a failing subcommand get the core's answers** - `Unknown subcommand
   [..]! Available: ...` instead of `Parameters error, please use /<label> help`, and `Something went
   wrong running this command - it has been reported to the server log.` (for instance for an invalid
