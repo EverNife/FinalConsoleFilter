@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.1] - 2026-09-24
+## [2.0.1] - 2026-09-28
 
 Rebuilt on EverNifeCore 3.x: the rules, the config, the command and the `java.util.logging` hook live
 in a platform-neutral `common` module, and the Bukkit plugin adds only the Log4j hook. Contract
@@ -15,8 +15,15 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **Commands and messages follow the 3.x command and locale engines** - `addRegex` answers to any
   casing, the rule arguments are a variadic tail, and the messages use `${rule}`. See
   CONTRACT-CHANGES.md.
-- **A rule that starts with `-` needs `--` in front of it** (`/consolefilter add -- -foo`): the 3.x
-  command engine reads the first token as a flag.
+- **Delete `plugins/FinalConsoleFilter/localization/lang_XX.yml`** and let the plugin seed it again:
+  the lang keys are the same, so an installed file keeps the 1.0.7 text, whose `%rule%` is no longer
+  replaced.
+- **An unknown subcommand and a failing subcommand get the core's answers** - `Unknown subcommand
+  [..]! Available: ...` instead of `Parameters error, please use /<label> help`, and `Something went
+  wrong running this command - it has been reported to the server log.` (for instance for an invalid
+  regex in `addRegex`) instead of the server's internal-error message.
+- **The core adds a `FinalConsoleFilter successfully enabled!` console line** at the end of every
+  enable, and seeds a `DebugMode.enabled: false` block in `config.yml`.
 - **Clicking a `list` entry runs a link that expires after 30 minutes**, still gated by
   `finalconsolefilter.command.remove`.
 - **The filters are removed when the plugin disables**, and the `java.util.logging` hook gives back
