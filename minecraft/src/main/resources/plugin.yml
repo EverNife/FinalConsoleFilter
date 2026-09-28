@@ -4,20 +4,3 @@ author: EverNife
 main: br.com.finalcraft.finalconsolefilter.minecraft.FinalConsoleFilterBukkitPlugin
 depend: [ EverNifeCore ]
 api-version: 1.13
-
-permissions:
-  finalconsolefilter.command.add:
-    description: Add a rule that hides any console line containing a text
-    default: op
-  finalconsolefilter.command.addregex:
-    description: Add a rule that hides any console line fully matching a regex
-    default: op
-  finalconsolefilter.command.remove:
-    description: Remove a rule by its text or regex
-    default: op
-  finalconsolefilter.command.list:
-    description: List every rule, each one clickable to remove
-    default: op
-  finalconsolefilter.command.reload:
-    description: Reload config.yml
-    default: op
