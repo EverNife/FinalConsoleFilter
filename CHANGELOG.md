@@ -25,7 +25,8 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   regex in `addRegex`) instead of the server's internal-error message.
 - **The core adds a `FinalConsoleFilter successfully enabled!` console line** at the end of every
   enable, seeds a `DebugMode.enabled: false` block in `config.yml`, and unregisters `/consolefilter`
-  when the plugin is disabled at runtime.
+  on every disable, logging a `Removing existent command` / `Removing existent alias` warning for each
+  label. An unreadable `config.yml` is copied to `config.yml.bak` (it was `config.yml.corrupted`).
 - **Clicking a `list` entry runs a link that expires after 30 minutes**, still gated by
   `finalconsolefilter.command.remove`.
 - **The filters are removed when the plugin disables**, and the `java.util.logging` hook gives back
