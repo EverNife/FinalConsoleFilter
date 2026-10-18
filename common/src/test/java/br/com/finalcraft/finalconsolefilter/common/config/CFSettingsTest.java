@@ -1,6 +1,13 @@
 package br.com.finalcraft.finalconsolefilter.common.config;
 
+import br.com.finalcraft.everyconfig.config.Config;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -8,6 +15,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,6 +87,23 @@ class CFSettingsTest {
         assertTrue(CFSettings.shouldBlockMessage("... abra cadabra ..."));
         assertTrue(CFSettings.shouldBlockMessage("Done (12.34s)!"));
         assertFalse(CFSettings.shouldBlockMessage("Done loading"));
+    }
+
+    @Test
+    void aHandEditedRuleCommentGoesBackToTheCodesText(@TempDir Path folder) throws IOException {
+        Path file = folder.resolve("config.yml");
+        Files.write(file, ("HidePatterns:\n"
+                + "  # my own note\n"
+                + "  ContainsList:\n"
+                + "  - abra cadabra\n").getBytes(StandardCharsets.UTF_8));
+
+        Config config = Config.open(file);
+        CFSettings.setCodeComment(config, "HidePatterns.ContainsList", CFSettings.CONTAINS_COMMENT);
+        config.saveIfDirty();
+
+        Config reopened = Config.open(file);
+        assertEquals(CFSettings.CONTAINS_COMMENT, reopened.getComment("HidePatterns.ContainsList"));
+        assertEquals(Collections.singletonList("abra cadabra"), reopened.getStringList("HidePatterns.ContainsList"));
     }
 
 }

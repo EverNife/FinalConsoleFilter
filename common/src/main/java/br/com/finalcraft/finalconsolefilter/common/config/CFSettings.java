@@ -26,6 +26,9 @@ public class CFSettings {
     private static final String CONTAINS_PATH = "HidePatterns.ContainsList";
     private static final String REGEX_PATH    = "HidePatterns.RegexList";
 
+    static final String CONTAINS_COMMENT = "Any console line CONTAINING one of these texts is hidden. Case insensitive.";
+    static final String REGEX_COMMENT    = "Any console line MATCHING one of these regexes IN FULL is hidden. Case sensitive.";
+
     private static volatile Rules rules = Rules.EMPTY;
 
     public static List<String> getContainsList() {
@@ -43,10 +46,10 @@ public class CFSettings {
                 "issued server command: /ecdcmd"
         ));
 
-        List<String> rawContains = config.getOrSetValueIfAbsent(CONTAINS_PATH, containsDefaults,
-                "Any console line CONTAINING one of these texts is hidden. Case insensitive.");
-        List<String> rawRegexes = config.getOrSetValueIfAbsent(REGEX_PATH, new ArrayList<String>(),
-                "Any console line MATCHING one of these regexes IN FULL is hidden. Case sensitive.");
+        List<String> rawContains = config.getOrSetValueIfAbsent(CONTAINS_PATH, containsDefaults);
+        List<String> rawRegexes = config.getOrSetValueIfAbsent(REGEX_PATH, new ArrayList<String>());
+        setCodeComment(config, CONTAINS_PATH, CONTAINS_COMMENT);
+        setCodeComment(config, REGEX_PATH, REGEX_COMMENT);
 
         List<String> contains = new ArrayList<>();
         for (String text : rawContains) {
@@ -74,6 +77,17 @@ public class CFSettings {
 
         setRules(contains, regexes);
         config.saveIfNewSeededDefaults();
+        config.saveIfDirty();
+    }
+
+    /**
+     * The code owns these comments: one edited by hand goes back to this text on the next load. Only
+     * rewritten when it differs, so an untouched file is not saved on every load.
+     */
+    static void setCodeComment(Config config, String path, String comment) {
+        if (!comment.equals(config.getComment(path))) {
+            config.setComment(path, comment);
+        }
     }
 
     /**
