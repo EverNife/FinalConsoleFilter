@@ -7,14 +7,12 @@ All notable changes to this project are documented here. The format follows
 ## [2.0.1] - 2026-09-28
 
 Rebuilt on EverNifeCore 3.x: the rules, the config, the command and the `java.util.logging` hook live
-in a platform-neutral `common` module, and the Bukkit plugin adds only the Log4j hook. Contract
-changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
+in a platform-neutral `common` module, and the Bukkit plugin adds only the Log4j hook.
 
 ### Changed
 
 - **Commands and messages follow the 3.x command and locale engines** - `addRegex` answers to any
-  casing, the rule arguments are a variadic tail, and the messages use `${rule}`. See
-  CONTRACT-CHANGES.md.
+  casing, the rule arguments are a variadic tail, and the messages use `${rule}`.
 - **Delete `plugins/FinalConsoleFilter/localization/lang_XX.yml`** and let the plugin seed it again:
   the five rule messages keep their keys, so an installed file keeps the 1.0.7 text, whose `%rule%`
   is no longer replaced; the `add` and `addRegex` descriptions moved to new keys, leaving the old
