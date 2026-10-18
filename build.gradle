@@ -19,7 +19,7 @@ subprojects {
     }
 
     dependencies {
-        // Settings POJOs and data classes lean on @Data/@Getter; compile-time only, nothing ships.
+        // Lombok on every module, ready for the first @Data/@Getter class; compile-time only, nothing ships.
         compileOnly libs.lombok
         annotationProcessor libs.lombok
         testCompileOnly libs.lombok
