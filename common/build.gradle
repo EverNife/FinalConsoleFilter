@@ -22,6 +22,9 @@ dependencies {
     // The shared EverNifeCore API, compiled against the RELOCATED view, so the names here are the
     // ones the deployed core carries at runtime. Provided at runtime by the EverNifeCore plugin.
     compileOnly 'br.com.finalcraft:evernifecore-common-relocated:3.0.1'
+    // Compile-time stubs for the classes each platform ships for real under the same name (the base
+    // ECEvent among them). Never packaged.
+    compileOnly 'br.com.finalcraft:evernifecore-api-contracts:3.0.1'
 
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'br.com.finalcraft:evernifecore-common-tests:3.0.1'
