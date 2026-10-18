@@ -32,6 +32,8 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **The filters are removed when the plugin disables**, and the `java.util.logging` hook gives back
   the filter it replaced. A disabled plugin no longer filters.
 - **`config.yml` keeps the casing you wrote in `ContainsList`**; matching still ignores case.
+- **`ContainsList` and `RegexList` carry a comment the plugin rewrites on every enable and reload**,
+  so a note edited into either comment goes back to the plugin's text.
 - **The public API moved** to `br.com.finalcraft.finalconsolefilter.common` (and `.minecraft` for the
   Log4j hook), with `CFSettings.addContains` / `addRegex` / `removeRule` in place of the mutable
   lists. Published to Maven Local as `br.com.finalcraft:finalconsolefilter-common`.

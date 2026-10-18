@@ -1,6 +1,27 @@
 # FinalConsoleFilter - contract changes, 1.0.7 -> 2.0.1
 
-Status: pending review (the owner replaces it with "approved <date>"). Anything not listed is unchanged.
+## For server owners
+
+- Delete `plugins/FinalConsoleFilter/localization/lang_XX.yml` and restart: the plugin writes a fresh one.
+  The old file shows `%rule%` literally in the rule messages.
+- `/consolefilter addregex` keeps working, in any casing; the help now spells it `addRegex`.
+- Clicking an entry of `/consolefilter list` still needs `finalconsolefilter.command.remove`, and the
+  link stops working 30 minutes after the list was shown - list again to get fresh links.
+- An unknown subcommand now lists the subcommands you may use, and a subcommand that fails (an invalid
+  regex in `addRegex`) answers that the error went to the server log.
+- `config.yml`: `ContainsList` keeps the casing you typed. Each of the two lists now has a comment the
+  plugin rewrites on every start and reload - do not keep your own notes there. A `DebugMode` block
+  appears in the file. A `config.yml` that cannot be read is copied to `config.yml.bak` (it was
+  `config.yml.corrupted`) and replaced by the default one.
+- The filter stops when the plugin is disabled: while FinalConsoleFilter is off, nothing is hidden.
+- Console: each enable ends with `FinalConsoleFilter successfully enabled!`, each disable (a server stop
+  included) logs two warnings about removing the `/finalconsolefilter` command, and the `Applying
+  JavaFilter` / `Applying Log4jFilter` / `Applying SystemFilter` lines are gone.
+- A plugin of your own that adds rules through FinalConsoleFilter's code has to be rebuilt against 2.0.1.
+
+## Technical changes
+
+Anything not listed is unchanged.
 
 | Surface | Before | After | Why |
 |---|---|---|---|
@@ -19,6 +40,7 @@ Status: pending review (the owner replaces it with "approved <date>"). Anything 
 | Console log | a bad `RegexList` entry and a failed 1.7.10 logger swap printed their stack trace with `printStackTrace()` (`CFSettings.java:58-59`, `Log4jFilter.java:61-62`) | the stack trace goes through the plugin logger; the 1.7.10 failure reads `Failed to replace the 1.7.10 default server logger` | a console filter should not report on the stream it filters |
 | Message | `/consolefilter reload` re-read `config.yml` and answered the sender `The plugin [FinalConsoleFilter] has been reloaded!` (`CMDCoreCommand.java:170-171`) | the same answer; it also re-reads the plugin's lang files and prints `[Reloading] FinalConsoleFilter has been reloaded! (It took ...)` on the console | the reload now goes through the core's plugin reload |
 | Config | `config.yml` held `HidePatterns` and the core's `UpdateChecker` block (`checkForUpdates: true`, `autoDownloadNewUpdates: false`), seeded on every enable because of the plugin's Spigot id (EverNifeCore 2.0.4.1 and 2.0.4.4 `PluginListener.java:56-57`, `SpigotUpdateChecker.java:77-88`); the core seeded `DebugMode.enabled` only the first time the plugin's logger asked whether debug was on (`ECPluginData.java:89-107`), and the plugin never logged at debug level | the core seeds `DebugMode.enabled: false` (with its comment) on every enable (EverNifeCore 3.x `ECPluginData.java:117-126`); the `UpdateChecker` block is seeded as before (`SpigotUpdateChecker.java:78-92`) | imposed by the 3.x bootstrap |
+| Config | `HidePatterns.ContainsList` and `HidePatterns.RegexList` had no comment: the defaults were set with `setDefaultValue(path, list)` and nothing else (`CFSettings.java:27-34`) | each key carries a comment written by the plugin (`Any console line CONTAINING one of these texts is hidden. Case insensitive.` / `Any console line MATCHING one of these regexes IN FULL is hidden. Case sensitive.`); on every enable and reload a comment that differs from that text is put back and the file saved (`CFSettings.setCodeComment`) | the comment documents the key next to it, and the code owns its text |
 | Behaviour | loading `config.yml` kept every `ContainsList` entry in lower case, and the next save (`add`, `remove`) wrote the list back lower-cased (`CFSettings.java:42,76`) | the file keeps the casing the admin wrote; matching still ignores case | what is filtered is the same |
 | Behaviour | the `ContainsList` match used commons-lang `StringUtils.containsIgnoreCase` (`CFSettings.java:83`) | the line and the rule are lower-cased with `Locale.ROOT` and compared | the same result for any text whose lower case keeps its length (it differs only for characters such as `İ`) |
 | Behaviour | `add`/`addregex`/`remove` changed the same `ArrayList` every logging thread iterated without a lock (`CMDCoreCommand.java:56,88`, `CFSettings.java:82,87`), so a rule edit could throw `ConcurrentModificationException` inside another thread's log call | the rules are an immutable snapshot swapped by one volatile write | bug |
@@ -29,7 +51,7 @@ Status: pending review (the owner replaces it with "approved <date>"). Anything 
 | Config | an unreadable `config.yml` was logged as `Failed to load YML file at [<path>]` and copied to `config.yml.corrupted` (EverNifeCore 2.0.4.4 `Config.java:64-70`), and the plugin seeded the default rules into a fresh file | the core copies it to `config.yml.bak` without a log line (EveryConfig `AtomicFileBackStore.java:158-172`) and rewrites it with the `DebugMode` block; the plugin then seeds the default `HidePatterns` as before | imposed by the 3.x config engine |
 | Behaviour | `SystemFilter` replaced `System.out` with a wrapper that filtered nothing and was never undone (`SystemFilter.java:12-22`) | `System.out` is left alone | the wrapper had no effect but the replacement |
 | Descriptor | `main: br.com.finalcraft.finalconsolefilter.FinalConsoleFilter`, `version: 1.0.7` | `main: br.com.finalcraft.finalconsolefilter.minecraft.FinalConsoleFilterBukkitPlugin`, `version: ${version}` (2.0.1) | 3.x bootstrap model |
-| Public API | `br.com.finalcraft.finalconsolefilter.FinalConsoleFilter extends JavaPlugin`, `public static FinalConsoleFilter instance`, `public static ECLogger getLog()` (`FinalConsoleFilter.java:14,16,20`) | `...finalconsolefilter.common.FinalConsoleFilter` (interface, `extends IECPluginBootstrap`), `ECBootstrap<FinalConsoleFilter> INSTANCE`, `static get()` (`null` before the enable and after the shutdown), the logger through `get().getLog()`; new type `...finalconsolefilter.minecraft.FinalConsoleFilterBukkitPlugin extends ECBukkitPlugin implements FinalConsoleFilter` | 3.x bootstrap model |
+| Public API | `br.com.finalcraft.finalconsolefilter.FinalConsoleFilter extends JavaPlugin`, `public static FinalConsoleFilter instance`, `public static ECLogger getLog()` (`FinalConsoleFilter.java:14,16,20`) | `...finalconsolefilter.common.FinalConsoleFilter` (interface, `extends IECPluginBootstrap`), `ECBootstrap<FinalConsoleFilter> INSTANCE`, `static get()` (`null` before the enable and after the shutdown), the default hooks `onECPluginEnable()`, `onECPluginShutdown()` (takes the hooks back) and `onECPluginReload()`, the logger through `get().getLog()`; new type `...finalconsolefilter.minecraft.FinalConsoleFilterBukkitPlugin extends ECBukkitPlugin implements FinalConsoleFilter` | 3.x bootstrap model |
 | Public API | `config.CFSettings`: mutable `public static List<Pattern> REGEX_LIST`, `List<String> CONTAINS_LIST`, `initialize()`, `save()`, `shouldBlockMessage(String)` | `common.config.CFSettings`: `getRegexList()` / `getContainsList()` (read-only snapshots), `addContains(String)`, `addRegex(Pattern)`, `removeRule(String)` - each saves `config.yml` - `load(br.com.finalcraft.everyconfig.config.Config)`, `shouldBlockMessage(String)` (`null` answers `false`) | a third party still adds and removes rules, through methods the logging threads can read safely |
 | Public API | `config.ConfigManager`: private `mainConfig`, `getMainConfig()` returning `br.com.finalcraft.evernifecore.config.Config`, `initialize(JavaPlugin)` | `common.config.ConfigManager`: `public static br.com.finalcraft.everyconfig.config.Config mainConfig`, `initialize(ECPluginData)`, `reload()` | 3.x config API (EveryConfig) |
 | Public API | `consolefilter.ConsoleFilter.initialize()` | `common.consolefilter.ConsoleFilter.install()`, `register(Runnable)`, `uninstall()` | the hooks are undone on disable |
