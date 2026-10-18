@@ -45,9 +45,10 @@ public interface FinalConsoleFilter extends IECPluginBootstrap {
     }
 
     /**
-     * Takes the log hooks back. They are global state of the logging framework, not listeners or
-     * commands, so the default {@code onECPluginShutdownPre()} does not reach them: without this a
-     * disabled plugin keeps filtering, and every re-enable arms one more hook.
+     * Takes back the hooks {@link #onECPluginEnable()} armed. They are global state of the logging
+     * framework, not listeners or commands, so the default {@code onECPluginShutdownPre()} does not
+     * reach them: without this a disabled plugin keeps filtering, and every re-enable arms one more
+     * hook.
      */
     @Override
     default void onECPluginShutdown() {

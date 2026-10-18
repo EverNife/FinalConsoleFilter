@@ -7,16 +7,13 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * The single place that arms and disarms every logging hook this plugin installs.
+ * Arms and disarms the logging hooks that work on any platform.
  *
  * <p>A hook is global state of a logging framework, so it survives a plugin disable on its own: the
  * only thing that takes it back is the undo the installer hands over. Every {@code applyFilter()}
  * therefore returns a {@link Runnable}, and this class keeps them so {@link #uninstall()} can run
- * them in reverse.</p>
- *
- * <p>Hooks that need a platform library live in the platform module and are handed here by the entry
- * point through {@link #register(Runnable)} - the JVM only links a method's references when it runs,
- * so keeping them out of this class is what lets a platform without that library still load it.</p>
+ * them in reverse. A hook that needs a platform library is armed and disarmed by that platform's
+ * entry point.</p>
  */
 public class ConsoleFilter {
 
@@ -24,15 +21,10 @@ public class ConsoleFilter {
 
     /** Arms the hooks that work on any platform. */
     public static void install() {
-        register(JavaFilter.applyFilter());
+        UNINSTALLERS.add(JavaFilter.applyFilter());
     }
 
-    /** Takes over one platform hook's undo, so {@link #uninstall()} covers it too. */
-    public static void register(Runnable uninstaller) {
-        UNINSTALLERS.add(uninstaller);
-    }
-
-    /** Disarms every hook armed so far, newest first. */
+    /** Disarms every hook {@link #install()} armed, newest first. */
     public static void uninstall() {
         synchronized (UNINSTALLERS) {
             for (int i = UNINSTALLERS.size() - 1; i >= 0; i--) {

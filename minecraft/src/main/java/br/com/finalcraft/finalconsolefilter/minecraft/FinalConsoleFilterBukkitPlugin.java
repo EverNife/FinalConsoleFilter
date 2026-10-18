@@ -3,7 +3,6 @@ package br.com.finalcraft.finalconsolefilter.minecraft;
 import br.com.finalcraft.evernifecore.ecplugin.annotations.ECPlugin;
 import br.com.finalcraft.evernifecore.minecraft.ecplugin.ECBukkitPlugin;
 import br.com.finalcraft.finalconsolefilter.common.FinalConsoleFilter;
-import br.com.finalcraft.finalconsolefilter.common.consolefilter.ConsoleFilter;
 import br.com.finalcraft.finalconsolefilter.minecraft.consolefilter.filters.Log4jFilter;
 
 /**
@@ -17,10 +16,19 @@ import br.com.finalcraft.finalconsolefilter.minecraft.consolefilter.filters.Log4
 )
 public class FinalConsoleFilterBukkitPlugin extends ECBukkitPlugin implements FinalConsoleFilter {
 
+    private Runnable log4jUninstaller;
+
     @Override
     public void onECPluginEnablePost() {
-        //Handed to the shared facade so the shutdown takes it back with the rest.
-        ConsoleFilter.register(Log4jFilter.applyFilter());
+        log4jUninstaller = Log4jFilter.applyFilter();
+    }
+
+    @Override
+    public void onECPluginShutdownPost() {
+        if (log4jUninstaller != null) {
+            log4jUninstaller.run();
+            log4jUninstaller = null;
+        }
     }
 
 }
