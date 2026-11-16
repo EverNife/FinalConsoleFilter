@@ -3,10 +3,13 @@ package br.com.finalcraft.finalconsolefilter.common.commands;
 import br.com.finalcraft.evernifecore.commands.finalcmd.implementation.FinalCMDPluginCommand;
 import br.com.finalcraft.evernifecore.config.ConfigFactory;
 import br.com.finalcraft.evernifecore.dynamiccommand.DynamicCommandManager;
+import br.com.finalcraft.evernifecore.ecplugin.Bootstraps;
+import br.com.finalcraft.evernifecore.ecplugin.ECPluginData;
 import br.com.finalcraft.evernifecore.locale.FCLocaleManager;
 import br.com.finalcraft.evernifecore.testing.FinalCmdTestHarness;
 import br.com.finalcraft.evernifecore.testing.TempDirNobodyCleans;
 import br.com.finalcraft.evernifecore.testing.TestCommandSender;
+import br.com.finalcraft.finalconsolefilter.common.FinalConsoleFilter;
 import br.com.finalcraft.finalconsolefilter.common.PermissionNodes;
 import br.com.finalcraft.finalconsolefilter.common.config.CFSettings;
 import br.com.finalcraft.finalconsolefilter.common.config.ConfigManager;
@@ -37,6 +40,13 @@ class CMDCoreCommandTest {
     @BeforeEach
     void setUp() {
         harness = new FinalCmdTestHarness("FinalConsoleFilter", dataFolder);
+        //the list links are owned by the running plugin, which this test stands in for
+        new FinalConsoleFilter() {
+            @Override
+            public ECPluginData getPluginData() {
+                return harness.ecPluginData;
+            }
+        }.runECPluginInstantiate();
         command = harness.register(CMDCoreCommand.class);
         FCLocaleManager.loadLocale(harness.ecPluginData, CMDCoreCommand.class);
         ConfigManager.mainConfig = ConfigFactory.open(harness.ecPluginData, "config.yml");
@@ -48,6 +58,7 @@ class CMDCoreCommandTest {
     @AfterEach
     void tearDown() {
         harness.close();
+        Bootstraps.forgetAll();
     }
 
     @Test
@@ -83,12 +94,12 @@ class CMDCoreCommandTest {
         UUID link = UUID.fromString(click.substring(click.lastIndexOf(' ') + 1));
 
         //the lister can see the rules but was never allowed to remove one
-        DynamicCommandManager.DYNAMIC_COMMANDS.get(link).runAction(lister);
+        DynamicCommandManager.find(link).runAction(lister);
         assertTrue(CFSettings.getContainsList().contains("abra cadabra"));
         lister.assertAnyMessageContains(PermissionNodes.COMMAND_REMOVE);
 
         TestCommandSender remover = new TestCommandSender("remover").grant(PermissionNodes.COMMAND_REMOVE);
-        DynamicCommandManager.DYNAMIC_COMMANDS.get(link).runAction(remover);
+        DynamicCommandManager.find(link).runAction(remover);
         assertFalse(CFSettings.getContainsList().contains("abra cadabra"));
         remover.assertAnyMessageContains("abra cadabra");
     }

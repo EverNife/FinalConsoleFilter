@@ -132,7 +132,7 @@ public class CMDCoreCommand {
      * until the core expires the link.
      */
     private static String removeOnClick(String rule) {
-        return DynamicCommand.builder()
+        return DynamicCommand.builder(FinalConsoleFilter.get().getPluginData())
                 .setAction(context -> {
                     FCommandSender clicker = context.getSender();
                     if (!FCMessageUtil.hasThePermission(clicker, PermissionNodes.COMMAND_REMOVE)) {
