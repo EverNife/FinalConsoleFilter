@@ -7,7 +7,7 @@ related: [config, commands, installation]
 ---
 ## O plugin não carrega
 
-Falta o EverNifeCore, ou ele é a versão 3. Esta versão precisa do [EverNifeCore 2.0.4](https://github.com/EverNife/EverNifeCore/releases/tag/v2.0.4.4).
+Falta o EverNifeCore, ou ele é a versão 2. Esta versão precisa do [EverNifeCore 3](https://github.com/EverNife/EverNifeCore/releases/tag/v3.0.1-alpha.72).
 
 ## A linha continua aparecendo
 
@@ -22,12 +22,8 @@ Falta o EverNifeCore, ou ele é a versão 3. Esta versão precisa do [EverNifeCo
 
 A regex entre os colchetes está escrita errado. As outras regras continuam funcionando. Corrija essa no `config.yml` e rode `/consolefilter reload`{copy}.
 
-Com o `/consolefilter addregex`, o mesmo erro mostra um erro interno, e nada é salvo.
+Com o `/consolefilter addregex`, o mesmo erro responde "Algo deu errado ao executar este comando", e nada é salvo.
 
 ## Uma linha de que eu preciso sumiu
 
 Uma regra está curta demais. No jogo, rode `/consolefilter list`{copy} e clique na regra para remover.
-
-## A resposta mostra só a primeira palavra da regra
-
-A regra inteira foi salva. Esta versão só escreve a primeira palavra na resposta do `add`.

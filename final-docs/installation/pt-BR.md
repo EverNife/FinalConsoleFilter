@@ -7,14 +7,25 @@ related: [commands, config, troubleshooting]
 ---
 ## Instalar
 
-1. Coloque o [EverNifeCore 2.0.4](https://github.com/EverNife/EverNifeCore/releases/tag/v2.0.4.4) em `plugins/`.
-2. Coloque o `FinalConsoleFilter-1.0.7.jar` em `plugins/`.
+1. Coloque o [EverNifeCore 3](https://github.com/EverNife/EverNifeCore/releases/tag/v3.0.1-alpha.72) em `plugins/`.
+2. Coloque o `FinalConsoleFilter-2.0.1-Minecraft.jar` em `plugins/`.
 3. Reinicie o servidor.
 
 Ele roda no Bukkit, no Spigot e nos servidores feitos a partir deles, como o Paper, com Java 8 ou mais novo.
 
 > [!WARNING]
-> O EverNifeCore 3 não funciona com esta versão. Use um que comece com 2.0.4.
+> O EverNifeCore 2 não funciona com esta versão. Use um que comece com 3.
+
+## Atualizar da 1.0.7
+
+A versão 2 precisa do EverNifeCore 3, então todos os plugins que usam o EverNifeCore mudam juntos.
+
+1. Pare o servidor.
+2. Apague o `FinalConsoleFilter-1.0.7.jar` e o jar do EverNifeCore 2 de `plugins/`.
+3. Apague a pasta `plugins/FinalConsoleFilter/localization/`. As mensagens antigas mostram `%rule%` em vez da regra.
+4. Coloque os dois jars novos em `plugins/` e ligue o servidor.
+
+As suas regras do `config.yml` ficam.
 
 ## Veja funcionando
 

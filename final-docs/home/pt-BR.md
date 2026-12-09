@@ -7,7 +7,7 @@ related: [installation, commands, config]
 ---
 ## Comece aqui
 
-1. [Instale o plugin](wiki:installation). Ele precisa do EverNifeCore 2.0.4.
+1. [Instale o plugin](wiki:installation). Ele precisa do EverNifeCore 3.
 2. Copie um trecho da linha que incomoda, sem a hora e sem os números que mudam.
 3. Esconda: `/consolefilter add moved too quickly`{copy}, com o seu texto.
 

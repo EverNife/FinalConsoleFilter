@@ -25,7 +25,7 @@ Hides every line that has this text, in any part of it.
 /consolefilter add moved too quickly
 ```
 
-**Usage:** `/consolefilter add <Text>`
+**Usage:** `/consolefilter add <Text...>`
 
 The text can have spaces, and goes without quotes. A short text hides too much: `add a` hides almost everything.
 
@@ -37,7 +37,7 @@ Hides every line that matches this regex **from the beginning to the end**.
 /consolefilter addregex .*lost connection.*
 ```
 
-**Usage:** `/consolefilter addregex <Regex>`
+**Usage:** `/consolefilter addregex <Regex...>`
 
 If you do not know regex, use `add`. See [Rules with regex](wiki:config#rules-with-regex).
 
@@ -49,7 +49,7 @@ Removes a rule, and the lines come back.
 /consolefilter remove moved too quickly
 ```
 
-**Usage:** `/consolefilter remove <Regex|Text>`
+**Usage:** `/consolefilter remove <Regex|Text...>`
 
 Write the whole rule, as it is in `config.yml`.
 

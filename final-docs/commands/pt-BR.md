@@ -25,7 +25,7 @@ Esconde toda linha que tem este texto, em qualquer parte dela.
 /consolefilter add moved too quickly
 ```
 
-**Uso:** `/consolefilter add <Text>`
+**Uso:** `/consolefilter add <Text...>`
 
 O texto pode ter espaços, e vai sem aspas. Um texto curto esconde demais: `add a` esconde quase tudo.
 
@@ -37,7 +37,7 @@ Esconde toda linha que casa com esta regex **do começo ao fim**.
 /consolefilter addregex .*lost connection.*
 ```
 
-**Uso:** `/consolefilter addregex <Regex>`
+**Uso:** `/consolefilter addregex <Regex...>`
 
 Se você não conhece regex, use o `add`. Veja [Regras com regex](wiki:config#regras-com-regex).
 
@@ -49,7 +49,7 @@ Remove uma regra, e as linhas voltam.
 /consolefilter remove moved too quickly
 ```
 
-**Uso:** `/consolefilter remove <Regex|Text>`
+**Uso:** `/consolefilter remove <Regex|Text...>`
 
 Escreva a regra inteira, como ela está no `config.yml`.
 

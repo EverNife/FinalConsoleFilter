@@ -4,13 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.1] - 2026-09-28
+## [2.0.1] - 2026-12-09
 
 Rebuilt on EverNifeCore 3.x: the rules, the config, the command and the `java.util.logging` hook live
 in a platform-neutral `common` module, and the Bukkit plugin adds only the Log4j hook.
 
+Needs [EverNifeCore](https://github.com/EverNife/EverNifeCore/releases) 3.x (`3.0.1-alpha.72` or newer); it does not
+run on EverNifeCore 2.x.
+
 ### Changed
 
+- **The jar is called `FinalConsoleFilter-<version>-Minecraft.jar`.** Delete the old `FinalConsoleFilter-1.0.7.jar`
+  from `plugins/` when you update.
 - **Commands and messages follow the 3.x command and locale engines** - `addRegex` answers to any
   casing, the rule arguments are a variadic tail, and the messages use `${rule}`.
 - **Delete `plugins/FinalConsoleFilter/localization/lang_XX.yml`** and let the plugin seed it again:

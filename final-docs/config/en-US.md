@@ -18,7 +18,7 @@ HidePatterns:
     - '/tpa'
 ```
 
-Each line is a rule, between single quotes. Upper and lower case make no difference. The file comes with one rule, `abra cadabra`, only as an example: you can delete it.
+Each line is a rule, between single quotes. Upper and lower case make no difference. The file comes with three rules. `abra cadabra` is only an example: you can delete it. The other two hide commands that clicks in the chat run.
 
 ## Rules with regex
 

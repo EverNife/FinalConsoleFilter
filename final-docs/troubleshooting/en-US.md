@@ -7,7 +7,7 @@ related: [config, commands, installation]
 ---
 ## The plugin does not load
 
-EverNifeCore is missing, or it is version 3. This version needs [EverNifeCore 2.0.4](https://github.com/EverNife/EverNifeCore/releases/tag/v2.0.4.4).
+EverNifeCore is missing, or it is version 2. This version needs [EverNifeCore 3](https://github.com/EverNife/EverNifeCore/releases/tag/v3.0.1-alpha.72).
 
 ## The line still appears
 
@@ -22,12 +22,8 @@ EverNifeCore is missing, or it is version 3. This version needs [EverNifeCore 2.
 
 The regex between the brackets is written wrong. The other rules keep working. Fix this one in `config.yml` and run `/consolefilter reload`{copy}.
 
-With `/consolefilter addregex`, the same mistake shows an internal error, and nothing is saved.
+With `/consolefilter addregex`, the same mistake answers "Something went wrong running this command", and nothing is saved.
 
 ## A line I need disappeared
 
 A rule is too short. In the game, run `/consolefilter list`{copy} and click the rule to remove it.
-
-## The answer shows only the first word of the rule
-
-The whole rule was saved. This version only writes the first word in the answer of `add`.

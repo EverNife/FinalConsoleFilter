@@ -6,11 +6,11 @@
 
 # FinalConsoleFilter
 
-A plugin de that handles console filtering. This plugin can hide configured messages or errors from server console and logs.
+A plugin that handles console filtering. This plugin can hide configured messages or errors from server console and logs.
 
 ### Requirements
 
-* This plugin requires [EverNifeCore](https://github.com/evernife/EverNifeCore)
+* This plugin requires [EverNifeCore](https://github.com/EverNife/EverNifeCore/releases) 3.x
 
 ### How to Use
 

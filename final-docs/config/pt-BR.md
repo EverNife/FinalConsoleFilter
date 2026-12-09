@@ -18,7 +18,7 @@ HidePatterns:
     - '/tpa'
 ```
 
-Cada linha é uma regra, entre aspas simples. Maiúsculas e minúsculas não fazem diferença. O arquivo vem com uma regra, `abra cadabra`, só de exemplo: pode apagar.
+Cada linha é uma regra, entre aspas simples. Maiúsculas e minúsculas não fazem diferença. O arquivo vem com três regras. `abra cadabra` é só de exemplo: pode apagar. As outras duas escondem comandos que os cliques no chat rodam.
 
 ## Regras com regex
 
