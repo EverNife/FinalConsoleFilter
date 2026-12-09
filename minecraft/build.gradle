@@ -20,7 +20,8 @@ dependencies {
 }
 
 shadowJar {
-    archiveBaseName.set('FinalConsoleFilter')
+    // The file says which game it is for; the classifier stays empty, so a Maven coordinate does not change.
+    archiveFileName.set("FinalConsoleFilter-${project.version}-Minecraft.jar")
     archiveClassifier.set('')
     // Bundle only our own ':common' module. EverNifeCore stays external (compileOnly).
 }
